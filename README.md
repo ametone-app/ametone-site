@@ -1,6 +1,6 @@
 # ametone.com
 
-The website of [Ametone](https://github.com/sadigaxund/Ametone), an open source music player for the music you own.
+The website of [Ametone](https://github.com/ametone-app/Ametone), an open source music player for the music you own.
 
 ```sh
 npm ci

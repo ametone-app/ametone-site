@@ -9,7 +9,7 @@ fs.rmSync(".app", { recursive: true, force: true });
 fs.mkdirSync(".app", { recursive: true });
 if (from) for (const f of WANT) fs.cpSync(path.join(from, f), path.join(".app", f), { recursive: true });
 else {
-  const r = await fetch(`https://codeload.github.com/sadigaxund/Ametone/tar.gz/${ref}`);
+  const r = await fetch(`https://codeload.github.com/ametone-app/Ametone/tar.gz/${ref}`);
   if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
   fs.writeFileSync(".app/a.tar.gz", Buffer.from(await r.arrayBuffer()));
   execFileSync("tar", ["-xzf", "a.tar.gz", "--strip-components=1", "--wildcards", ...WANT.map((w) => `*/${w}*`)], { cwd: ".app" });

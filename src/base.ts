@@ -1,4 +1,4 @@
-export const BASE = import.meta.env.BASE_URL, REPO = "https://github.com/sadigaxund/Ametone";
+export const BASE = import.meta.env.BASE_URL, REPO = "https://github.com/ametone-app/Ametone";
 export const WRAP = "mx-auto w-full max-w-[76rem] px-5 md:px-8";
 /** The address of a picture, film or sound. */
 export const file = (name: string) => `${BASE}i/${name}`;

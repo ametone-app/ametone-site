@@ -1,6 +1,6 @@
 # ametone.com: rules for whoever changes it
 
-The website of [Ametone](https://github.com/sadigaxund/Ametone). `README.md` says how to run it.
+The website of [Ametone](https://github.com/ametone-app/Ametone). `README.md` says how to run it.
 
 ## Where things are
 
