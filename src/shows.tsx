@@ -1,5 +1,5 @@
 import { useState, type ComponentType, type ReactNode } from "react";
-import { Badge, Comparison, SegmentedControl, Switch } from "my-you-eye";
+import { Badge, Comparison, SegmentedControl } from "my-you-eye";
 import { Smartphone } from "lucide-react";
 import { file } from "./base";
 import { Loop } from "./Loop";
@@ -44,12 +44,12 @@ function Readable({ terms }: Props) {
     <p aria-hidden className="mt-2 flex justify-between text-sm text-muted"><span>Off</span><span>Drag the line</span><span>On</span></p></figure>)}</div>;
 }
 
-/** The app's own row for Minimal; the picture under it answers the switch. */
+/** The app's own row for Minimal; the picture under it answers. */
 function Minimal() {
-  const [on, set] = useState(false);
+  const [v, set] = useState("Off");
   return <div className="mt-6 overflow-hidden rounded-ui-lg border border-border bg-surface">
-    <label className="flex cursor-pointer items-center justify-between gap-6 px-5 py-4"><span><span className="block font-semibold">Minimal</span><span className="block text-sm text-muted">Better on slow devices</span></span><Switch checked={on} onCheckedChange={set} aria-label="Minimal" /></label>
-    <div className="stack grid aspect-[16/8] border-t border-border">{["aurora", "minimal"].map((n) => <img key={n} data-on={(n === "minimal") === on ? "" : undefined} src={file(`d-${n}.webp`)} alt="" className="block size-full object-cover object-top" />)}</div>
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4"><span><span className="block font-semibold">Minimal</span><span className="block text-sm text-muted">{v === "Off" ? "Less on the screen, faster on slow devices" : "Only what you need to play"}</span></span><SegmentedControl aria-label="Minimal" options={["Off", "Full"].map((o) => ({ value: o, label: o }))} value={v} onValueChange={set} size="lg" fullWidth className="tabs w-full sm:w-60" /></div>
+    <div className="stack grid aspect-[16/8] border-t border-border">{["aurora", "minimal"].map((n) => <img key={n} data-on={(n === "minimal") === (v === "Full") ? "" : undefined} src={file(`d-${n}.webp`)} alt="" className="block size-full object-cover object-top" />)}</div>
   </div>;
 }
 
