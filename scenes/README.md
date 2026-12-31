@@ -8,6 +8,7 @@ export AMETONE_APP=../Ametone SAMPLE=~/ametone-site-sample    # a checkout of th
 bash serve.sh          # the app over the sample, at 127.0.0.1:18760; stop.sh ends it
 node stills.mjs        # looks, surfaces, close-ups; or one: node stills.mjs aurora | surfaces | z
 node phones.mjs; node ph2.mjs; node fx.mjs
+node loops.mjs         # the moving backgrounds of the docs, as loops without a seam
 node computer.mjs library    # a film: library import study stats settings
 node phone.mjs p-library     # the same on a phone
 bash put.sh            # everything into public/i/, in the size the site shows

@@ -23,6 +23,14 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
 - Parts and colours are the app's: my-you-eye and the app's own theme. One dark look.
 - Every docs page is built the same way: a title, a short lead, sections; numbered steps with the number in its own column,
   one thing per step; coloured code. A page about something on screen shows it.
+- A phone beside steps starts where the first step starts and ends where the last one ends: the steps stretch to it. Keep the
+  text of such steps short, so they are never taller.
+- What moves in the app moves here: a short silent loop (`src/Loop.tsx`, `scenes/loops.mjs`), only while it is on screen.
+  A still ground stays a picture.
+- What comes next is one part (`Next` in `src/Doc.tsx`), a row per page with what is there. No link stands alone.
+- A hint is one part with a light bulb, at most one or two on a page.
+- A page of Use Ametone shows the app near its top, not text alone.
+- Code never wraps: it scrolls sideways, and its comments stand on lines of their own.
 - Text shares one left edge. An answer starts where its question starts, or in one second column, and is never larger or
   heavier than the question.
 - Every phone is `src/Phone.tsx`. Its pictures are taken with room for the status bar, so its corners cut nothing.
@@ -49,6 +57,7 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
 | What a screen, setting or button does or is called | Its page in the app's `docs/guide/`, in the same commit |
 | How a tab looks | That tab's two films (`scenes/computer.mjs`, `phone.mjs`) |
 | Backgrounds, surfaces, colours, Adaptive Text | The pictures of Make It Yours and Change the Look (`stills.mjs`) |
+| Import, Search Details, the player | The films on Add Music, Covers and Details, Play Music (made from the tour's) |
 | Audio effects | Shape the Sound: the picture (`fx.mjs`) and the sounds |
 | Sharing | The picture With Friends (`ph2.mjs`), two questions on the front page |
 | What is sent to whom, permissions, accounts | The front page's questions, with Google Play's form |
@@ -56,6 +65,8 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
 
 ## Working here
 
+- How a page of the docs is written: the guide's `README.md`. `check-text.mjs` refuses long code lines, lone links and
+  stacks of paragraphs.
 - `npm run build && npm run check` pass before a commit. No AI attribution in commits.
 - Comments: at most two lines, saying what the code does. Files stay under 250 lines.
 - Nothing private: no paths of a computer, no personal data, no unlicensed names.

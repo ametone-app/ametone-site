@@ -35,11 +35,20 @@ function list(token, base) {
   }) };
   const named = items.map(([f]) => f?.t?.[0]?.b).map((b) => b && /[:?]$/.test(plain(b)));
   if (!named.every(Boolean)) return { k: "list", of: items };
+  const first = items.findIndex(([f]) => f.t[0].b[0]?.a); // names that are links are the way on: a part of its own
+  if (first > 0) return [terms(items.slice(0, first)), next(items.slice(first))];
+  return first === 0 ? next(items) : terms(items);
+}
+const capital = (l) => (typeof l[0] === "string" ? [l[0][0].toUpperCase() + l[0].slice(1), ...l.slice(1)] : l);
+const next = (items) => ({ k: "next", of: items.map(([f]) => {
+  const l = f.t[0].b[0]; if (!l?.a) throw new Error(`A list of links has a name without one: ${plain(f.t).slice(0, 60)}`);
+  return { t: plain(l.a), to: l.to, say: capital(trimStart(f.t.slice(1))) };
+}) });
+function terms(items) {
   return { k: "terms", ask: items.every(([f]) => plain(f.t[0].b).endsWith("?")), of: items.map(([f, ...rest]) => {
     const t = [...f.t[0].b], end = t.at(-1), left = trimStart(f.t.slice(1));
     if (typeof end === "string" && end.endsWith(":")) t[t.length - 1] = end.slice(0, -1);
-    const say = typeof left[0] === "string" ? [left[0][0].toUpperCase() + left[0].slice(1), ...left.slice(1)] : left;
-    return { t: t.filter((x) => x !== ""), body: [{ k: "p", t: say }, ...rest] };
+    return { t: t.filter((x) => x !== ""), body: [{ k: "p", t: capital(left) }, ...rest] };
   }) };
 }
 
@@ -50,6 +59,7 @@ function blocks(tokens, base) {
     let b;
     if (t.type === "paragraph" || t.type === "text") b = { k: "p", t: inline(t.tokens, base) };
     else if (t.type === "heading") b = { k: "h", level: t.depth, id: slug(t.text), t: plain(inline(t.tokens, base)) };
+    else if (t.type === "blockquote") b = { k: "hint", of: blocks(t.tokens, base) };
     else if (t.type === "list") b = list(t, base);
     else if (t.type === "table") b = { k: "table", head: t.header.map((c) => inline(c.tokens, base)), rows: t.rows.map((r) => r.map((c) => inline(c.tokens, base))) };
     else if (t.type === "code") {
@@ -60,13 +70,14 @@ function blocks(tokens, base) {
       if (!m) throw new Error(`HTML in the guide: ${t.raw.slice(0, 80)}`);
       b = { k: "show", name: m[1] };
     } else throw new Error(`The site cannot show "${t.type}": ${t.raw.slice(0, 60)}`);
+    if (Array.isArray(b)) { out.push(...b); continue; }
     const last = out.at(-1); // a picture belongs to the list right after it
-    if (last?.k === "show" && !last.with && ["steps", "terms"].includes(b.k)) last.with = b; else out.push(b);
+    if (last?.k === "show" && !last.with && !/^(film-|google-play)/.test(last.name) && ["steps", "terms"].includes(b.k)) last.with = b; else out.push(b);
   }
   return out;
 }
 
-const words = (l) => l.map((b) => [b.t && typeof b.t !== "string" ? plain(b.t) : b.k === "h" ? b.t : "", ...(b.of ?? []).map((i) => (Array.isArray(i) ? words(i) : `${typeof i.t === "string" ? i.t : i.t ? plain(i.t) : ""} ${words(i.body)}`)), b.rows?.map((r) => r.map(plain).join(" ")).join(" ") ?? "", b.with ? words([b.with]) : ""].join(" ")).join(" ");
+const words = (l) => l.map((b) => [b.t && typeof b.t !== "string" ? plain(b.t) : b.k === "h" ? b.t : "", ...(b.of ?? []).map((i) => (Array.isArray(i) ? words(i) : i.say ? `${i.t} ${plain(i.say)}` : i.k ? words([i]) : `${typeof i.t === "string" ? i.t : i.t ? plain(i.t) : ""} ${words(i.body)}`)), b.rows?.map((r) => r.map(plain).join(" ")).join(" ") ?? "", b.with ? words([b.with]) : ""].join(" ")).join(" ");
 
 /** Every page in the order of the guide's README, with the groups of the left pane. */
 export function readGuide(base = "/") {

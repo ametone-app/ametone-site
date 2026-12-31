@@ -6,6 +6,8 @@ export type Block =
   | { k: "steps"; of: { t?: string; body: Block[] }[] }
   | { k: "terms"; ask: boolean; of: { t: Inline[]; body: Block[] }[] }
   | { k: "list"; of: Block[][] }
+  | { k: "next"; of: { t: string; to: string; say: Inline[] }[] }
+  | { k: "hint"; of: Block[] }
   | { k: "code"; lang: string; file?: string; marks?: number[]; t: string }
   | { k: "table"; head: Inline[][]; rows: Inline[][][] }
   | { k: "show"; name: string; with?: Block };

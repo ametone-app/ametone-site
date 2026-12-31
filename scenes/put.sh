@@ -12,4 +12,7 @@ for n in ('solid','frosted','tint','clear'): put(O+f's-{n}.png','s-'+n,1000,(123
 for n in ('zt-off','zt-adaptive','zs-adaptive','zs-both'): put(O+n+'.png',n,1500)
 put(O+'fx.png','fx',912); put(S+'moon.jpg','moon',320)
 P
+for n in d-aurora d-cover m-aurora; do [ -f "$SAMPLE/out/$n.mp4" ] || continue; cp "$SAMPLE/out/$n.mp4" "../public/i/$n-loop.mp4"; cp "$SAMPLE/out/$n.av1.mp4" "../public/i/$n-loop.av1.mp4"; ffmpeg -v error -y -i "$SAMPLE/out/$n.av1.mp4" -frames:v 1 -c:v libwebp -quality 84 "../public/i/$n-loop.webp"; done
+# Covers and Details shows the start of the film of Import.
+CUT="-t 7.6 -an -vf fps=30,scale=1280:-2:flags=lanczos"; ffmpeg -v error -y -i ../public/i/import.av1.mp4 $CUT -c:v libsvtav1 -crf 32 -preset 4 -movflags +faststart ../public/i/details.av1.mp4; ffmpeg -v error -y -i ../public/i/import.av1.mp4 $CUT -pix_fmt yuv420p -c:v libx264 -crf 23 -preset slow -movflags +faststart ../public/i/details.mp4; ffmpeg -v error -y -i ../public/i/details.av1.mp4 -frames:v 1 -c:v libwebp -quality 84 ../public/i/details.webp
 for n in library import study stats settings; do for k in "" p-; do [ -f "$SAMPLE/$k$n.mp4" ] || continue; cp "$SAMPLE/$k$n.mp4" "$SAMPLE/$k$n.av1.mp4" ../public/i/; ffmpeg -v error -y -i "$SAMPLE/$k$n.av1.mp4" -frames:v 1 -c:v libwebp -quality 84 "../public/i/$k$n.webp"; done; done

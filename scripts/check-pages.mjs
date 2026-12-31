@@ -12,6 +12,11 @@ const PAGES = ["", "credits/", "none/", ...readGuide().docs.map((d) => `docs/${d
 const look = (touch) => {
   const out = [], vis = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), on = (s) => [...document.querySelectorAll(s)].filter(vis), short = (e) => (e.ariaLabel || e.textContent.trim() || e.outerHTML).slice(0, 40);
   const wide = document.documentElement.scrollWidth - innerWidth; if (wide > 0) out.push(`${wide}px too wide`);
+  // A phone beside steps starts and ends with them.
+  if (innerWidth >= 768) for (const e of document.querySelectorAll(".beside")) {
+    const s = e.querySelector(".steps").getBoundingClientRect(), f = e.lastElementChild.getBoundingClientRect();
+    if (Math.abs(s.top - f.top) > 2 || Math.abs(s.bottom - f.bottom) > 6) out.push(`a phone is not as tall as its steps: ${Math.round(f.top - s.top)}, ${Math.round(f.bottom - s.bottom)}`);
+  }
   if (on("h1").length !== 1) out.push(`${on("h1").length} titles`);
   for (const e of on("a,button,input")) if (!(e.ariaLabel || e.textContent.trim() || e.labels?.length || e.getAttribute("aria-labelledby"))) out.push(`no name: ${e.outerHTML.slice(0, 80)}`);
   if (touch) for (const e of on("a,button,summary,label:has(input)")) if (!(e.tagName === "BUTTON" && e.closest("label")) && e.getBoundingClientRect().height < 43.5 && !e.closest("p,dt,dd,li,td,h3,.sr-only,[data-codeblock]") && !/^(Copy|Copied|Docs|Skip)/.test(short(e)) && e.getBoundingClientRect().height > 1) out.push(`small: ${short(e)} ${Math.round(e.getBoundingClientRect().height)}px`);

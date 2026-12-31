@@ -21,6 +21,15 @@ for (const [f, html] of pages) {
 // "Settings › Library › Public Address": each part has to be a name in the app.
 const source = walk(".app").filter((f) => /\.(tsx?|js)$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n"), known = (n) => { const w = n.split(" "); return w.some((_, i) => i < w.length && source.includes(`${w.slice(0, w.length - i).join(" ")}`) && (i === 0 || /^[a-z]+$/.test(w[w.length - i]))); }, names = new Set();
 for (const d of readGuide(base).docs) {
+  // How a page is written (the guide's README): no long code lines, no lone links, no stacks of paragraphs.
+  const look = (l, top) => { let run = 0; for (const b of l) {
+    if (b.k === "code") for (const line of b.t.split("\n")) if (line.length > 72) bad.push(`${d.id}.md: a code line of ${line.length} characters: ${line.slice(0, 50)}`);
+    if (b.k === "p" && b.t.length === 1 && b.t[0].a && top) bad.push(`${d.id}.md: a link stands alone: ${b.t[0].to}`);
+    if (b.k === "hint" && !b.of[0]?.t?.[0]?.b) bad.push(`${d.id}.md: a hint starts in bold`);
+    run = b.k === "p" ? run + 1 : 0; if (top && run > 3) bad.push(`${d.id}.md: more than three paragraphs in a row: ${JSON.stringify(b.t).slice(0, 60)}`);
+    if (Array.isArray(b.of)) for (const i of b.of) look(Array.isArray(i) ? i : i.body ?? [i], false); if (b.with) look([b.with], false);
+  } };
+  look(d.blocks, true);
   for (const m of fs.readFileSync(`.app/docs/guide/${d.id}.md`, "utf8").replace(/\s*\n\s*/g, " ").matchAll(/Settings › ((?:\**[A-Z][\w&-]*(?: (?:[A-Z&][\w&-]*|for|a|in|to|the))*\**)(?: › \**[A-Z][\w&-]*(?: (?:[A-Z&][\w&-]*|for|a|in|to|the))*\**)*)/g)) for (const n of m[1].replace(/\*/g, "").split(" › ")) names.add(n.trim()), known(n.trim()) || bad.push(`${d.id}.md: the app has no "${n.trim()}"`);
 }
 if (bad.length) { console.error(bad.join("\n")); process.exit(1); }

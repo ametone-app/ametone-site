@@ -37,6 +37,12 @@ body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-fami
 .phone-screen > * { display: block; width: 100%; height: 100%; }
 .phone-eye { position: absolute; top: 4.8cqw; left: 50%; width: 3.4cqw; height: 3.4cqw; margin-left: -1.7cqw; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #25304a, #05070b 60%); }
 
+/* Steps beside a phone are as tall as it: the line between them grows. */
+@media (min-width: 768px) { .beside .steps { display: flex; flex-direction: column; height: calc(100% - 1.5rem); } .beside .steps > :not(:last-child) { flex: 1 0 auto; } }
+
+/* What follows steps or a phone keeps its distance. */
+.steps + :is(p, dl, aside), .beside + :is(p, dl, aside) { margin-top: 2.25rem; }
+
 /* The docs: the left pane's ground reaches the window's edge, its text stands under the logo. */
 @media (min-width: 1024px) { .docs-pane { padding-left: max(2rem, calc((100vw - 76rem) / 2 + 2rem)); } }
 

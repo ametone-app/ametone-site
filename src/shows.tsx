@@ -1,6 +1,8 @@
 import { useState, type ComponentType, type ReactNode } from "react";
-import { Comparison, SegmentedControl, Switch } from "my-you-eye";
+import { Badge, Comparison, SegmentedControl, Switch } from "my-you-eye";
+import { Smartphone } from "lucide-react";
 import { file } from "./base";
+import { Loop } from "./Loop";
 import { Phone } from "./Phone";
 import type { Block } from "./types";
 
@@ -8,9 +10,17 @@ import type { Block } from "./types";
 type Props = { terms: [string, ReactNode, Block[]][]; children?: ReactNode };
 
 /** Steps with a phone beside them. */
-const beside = (src: string, alt: string) => function Beside({ children }: Props) {
-  return <div className="grid items-start gap-x-12 gap-y-8 md:grid-cols-[minmax(0,1fr)_13rem]"><div className="min-w-0">{children}</div><Phone className="mx-auto mt-6 w-52"><img src={file(src)} alt={alt} loading="lazy" /></Phone></div>;
+const beside = (name: string, alt: string, moves = false) => function Beside({ children }: Props) {
+  return <div className="beside grid gap-x-12 gap-y-8 md:grid-cols-[minmax(0,1fr)_13rem]"><div className="min-w-0">{children}</div><Phone className="mx-auto w-52 self-start md:mt-6">{moves ? <Loop name={name} label={alt} /> : <img src={file(`${name}.webp`)} alt={alt} loading="lazy" />}</Phone></div>;
 };
+
+/** The app at work, without sound: a computer's window, on a phone the phone's own film. */
+const film = (name: string, small: string, label: string) => function Film() {
+  return <><div className="mt-8 aspect-[16/10] overflow-hidden rounded-ui-lg border border-border max-sm:hidden"><Loop name={name} label={label} /></div><Phone className="mx-auto mt-8 w-60 sm:hidden"><Loop name={small} label={label} /></Phone></>;
+};
+
+/** The place for Google Play's button: said, not pressed, until the app is there. */
+const Store = () => <p className="flex min-h-11 w-fit items-center gap-3 rounded-ui border border-border bg-surface px-4 py-2 text-fg"><Smartphone aria-hidden className="size-5 text-muted" />Google Play<Badge size="md">Coming Soon</Badge></p>;
 
 const SURFACES: Record<string, string> = { Solid: "solid", Frosted: "frosted", Tinted: "tint", Clear: "clear" };
 function Surfaces({ terms }: Props) {
@@ -21,7 +31,7 @@ const BACK: Record<string, string> = { Aurora: "aurora", Bars: "cover", "Your Pi
 function Background({ terms }: Props) {
   const [v, set] = useState(terms[0][0]);
   return <figure className="m-0 mt-6"><SegmentedControl aria-label="Background" options={terms.map(([t]) => ({ value: t, label: t }))} value={v} onValueChange={set} size="lg" fullWidth className="tabs mb-4 w-full" />
-    <div className="stack grid aspect-[16/10] rounded-ui-lg border border-border-subtle">{terms.map(([t]) => <img key={t} data-on={t === v ? "" : undefined} src={file(`d-${BACK[t]}.webp`)} alt={t === v ? `Ametone with ${t}` : ""} className="block size-full object-cover" />)}</div>
+    <div className="stack grid aspect-[16/10] rounded-ui-lg border border-border-subtle">{terms.map(([t]) => <div key={t} data-on={t === v ? "" : undefined} className="size-full">{t === "Your Picture" ? <img src={file(`d-${BACK[t]}.webp`)} alt={t === v ? `Ametone with ${t}` : ""} className="block size-full object-cover" /> : <Loop name={`d-${BACK[t]}-loop`} label={`Ametone with ${t}`} on={t === v} />}</div>)}</div>
     <figcaption className="mt-3 min-h-14 text-muted" aria-live="polite">{terms.find(([t]) => t === v)![1]}</figcaption></figure>;
 }
 
@@ -45,6 +55,6 @@ function Minimal() {
 
 /** What `<!-- show: name -->` in the guide draws. */
 export const SHOWS: Record<string, ComponentType<Props>> = {
-  "phone-library": beside("m-aurora.webp", "A library on a phone"), "phone-share": beside("m-share.webp", "A shared playlist as a guest sees it on a phone"), "phone-study": beside("m-study.webp", "A Study session on a phone"),
+  "google-play": Store, "film-import": film("import", "p-import", "A song gets its details and effects in Import"), "film-details": film("details", "p-import", "Search Details fills in a song"), "film-library": film("library", "p-library", "A song plays in the library and in the full player"), "phone-library": beside("m-aurora-loop", "A library on a phone", true), "phone-share": beside("m-share", "A shared playlist as a guest sees it on a phone"), "phone-study": beside("m-study", "A Study session on a phone"),
   surfaces: Surfaces, background: Background, readable: Readable, minimal: Minimal,
 };
