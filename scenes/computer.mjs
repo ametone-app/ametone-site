@@ -1,0 +1,31 @@
+import { APP } from "./lib.mjs";
+import fs from "node:fs"; import { browser, open, D, S, sleep, to, drag, film, } from "./slow.mjs"; import { givePicture } from "./lib.mjs";
+const want = process.argv.slice(2), b = await browser(), bd = (o) => JSON.stringify(o), PICS = APP + "/frontend/src/features/study/pictures/";
+const run = async (n, f) => { if (want.length && !want.includes(n)) return; try { await f(); } catch (e) { console.log("FAILED", n, String(e).slice(0, 400)); } for (const c of b.contexts()) await c.close(); };
+/** Another background, faded over so the film has no cut. */
+const look = (p, o) => p.evaluate(async (o) => { const c = [...document.querySelectorAll("canvas")].filter((c) => { const r = c.getBoundingClientRect(); return r.width > innerWidth * 0.9 && r.height > innerHeight * 0.4; }); const all = () => [...document.querySelectorAll("canvas")].filter((c) => c.getBoundingClientRect().width > innerWidth * 0.9); const go = (l, a, z) => Promise.all(l.map((c) => c.animate([{ opacity: a }, { opacity: z }], { duration: 420, easing: "ease-in-out", fill: "forwards" }).finished)); await go(all(), 1, 0); window.film(o); await new Promise((r) => setTimeout(r, 120)); await go(all(), 0, 1); }, o);
+const AM = { fog: 45, fireflies: 40, aurora: 60, motes: 60, waves: 14, bars: 32 };
+await run("library", async () => {
+  const p = await open(b, D, "/#/library/all", { "ametone.backdrop": bd({ look: "fog", barsHeight: 0.22, reaction: { fog: 0.55, aurora: 0.55, bars: 0.55 } }) });
+  await film(p, "library", async () => { await sleep(500); await to(p, p.locator("main [role=list] [data-row-main]").filter({ hasText: "Time Flux" }).first()); await sleep(2300); await look(p, { look: "aurora" }); await sleep(2200); await look(p, { look: "bars" }); await sleep(2000); await to(p, p.getByRole("button", { name: "Open Player" }).first()); await sleep(2800); });
+});
+await run("import", async () => {
+  const p = await open(b, D, "/#/import"); await p.locator("input[type=file]").first().setInputFiles(S + "/track03.mp3"); await p.getByRole("slider", { name: "Start time" }).waitFor(); await sleep(4500);
+  await film(p, "import", async () => { await sleep(500); await to(p, p.getByRole("button", { name: "Search", exact: true })); const d = p.getByRole("dialog"), q = d.locator("input").first(); await q.waitFor(); await sleep(250); await q.focus(); await q.selectText(); for (const w of ["moon", "light", " son", "ata", " ada", "gio"]) { await p.keyboard.insertText(w); await sleep(70); } await p.keyboard.press("Enter"); await d.getByText("3 sources", { exact: true }).waitFor({ timeout: 90000 }); await sleep(900); await to(p, d.getByRole("button", { name: "Use Title" })); await sleep(500); await to(p, d.getByRole("button", { name: /^Use \d+$/ })); await sleep(1300);
+    await to(p, p.getByRole("button", { name: "Slowed + Reverb" })); await sleep(600); await to(p, p.getByRole("tab", { name: "Space" })); await sleep(600); let s = await p.getByRole("slider", { name: "Reverb Mix" }).boundingBox().catch(() => null) ?? await p.locator('input[aria-label="Reverb Mix"]').boundingBox(); await to(p, p.locator('input[aria-label="Reverb Mix"]'), false, 300); await drag(p, s.x + s.width * 0.45, s.y + s.height / 2, s.x + s.width * 0.62, s.y + s.height / 2, 700); await sleep(300);
+    s = await p.getByRole("slider", { name: "Start time" }).boundingBox(); const y = s.y + s.height / 2, x = s.x + s.width / 2; await to(p, p.getByRole("slider", { name: "Start time" }), false, 600); await drag(p, x, y, x + 150, y, 900); await sleep(300); await to(p, p.getByRole("button", { name: "Play preview" })); await sleep(3000); });
+});
+await run("study", async () => {
+  const p = await open(b, D, "/#/study", { "ametone.backdrop": bd({ look: "none" }) });
+  await film(p, "study", async () => { await sleep(500); await to(p, p.getByRole("button", { name: "Choose Picture" })); await sleep(700); await to(p, p.getByRole("group", { name: "Picture" }).getByRole("button").nth(3)); await sleep(700); await to(p, p.getByRole("group", { name: "Picture" }).getByRole("button").nth(1)); await sleep(600); await p.keyboard.press("Escape"); await sleep(300); await to(p, p.getByRole("button", { name: "Start Session" })); await sleep(4200); });
+});
+await run("stats", async () => {
+  const p = await open(b, D, "/#/stats"); const max = await p.evaluate(() => { const e = document.scrollingElement; return e.scrollHeight - innerHeight; }); console.log("scroll", max);
+  await film(p, "stats", async () => { await sleep(900); await p.evaluate((max) => new Promise((ok) => { const T = 9000, s = performance.now(), to = Math.min(max, 2600); const f = () => { const t = Math.min(1, (performance.now() - s) / T), e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; scrollTo({ top: to * e, behavior: "instant" }); t < 1 ? requestAnimationFrame(f) : ok(); }; f(); }), max); await sleep(900); });
+});
+await run("settings", async () => {
+  const p = await open(b, D, "/#/library/all", { "ametone.backdrop": bd({ look: "fog" }) }); await givePicture(p, "data:image/jpeg;base64," + fs.readFileSync(PICS + "hills.jpg").toString("base64"), { adaptive: true }).catch((e) => console.log("pic", String(e).slice(0, 200))); await p.evaluate(() => { const v = JSON.parse(localStorage["ametone.backdrop"]); localStorage["ametone.backdrop"] = JSON.stringify({ ...v, look: "fog" }); }); await p.reload(); await sleep(3000); await p.locator("main [role=list] [data-row-main]").filter({ hasText: "Time Flux" }).first().click(); await sleep(500); await p.evaluate(() => { location.hash = "#/settings"; }); await sleep(1500);
+  const main = p.locator("main"); const r = (n) => main.getByText(n, { exact: true }).first();
+  await film(p, "settings", async () => { await sleep(500); await to(p, main.getByRole("button", { name: /^Aurora/ })); await sleep(1500); await to(p, r("RGB")); await sleep(1300); await to(p, r("Blue")); await sleep(400); await to(p, main.getByRole("button", { name: /^Image/ })); await sleep(1500); await to(p, r("Clear")); await sleep(1100); const sw = main.getByRole("switch", { name: "Soften Behind Text" }); if (await sw.count()) await to(p, sw); await sleep(1300); await p.evaluate(() => { location.hash = "#/library/all"; }); await sleep(2800); });
+});
+await b.close();

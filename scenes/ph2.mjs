@@ -1,0 +1,1 @@
+import { browser, open, P, S, sleep } from "./lib.mjs"; const b = await browser(), s = (await (await fetch("http://127.0.0.1:18760/shares")).json()).shares.find((x) => x.title === "Rainy Evening"); const p = await open(b, P, `/share/${s.token}/`); await sleep(2500); await p.screenshot({ path: S + "/out/m-share.png" }); await b.close();

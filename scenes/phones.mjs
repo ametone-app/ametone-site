@@ -1,0 +1,4 @@
+import { browser, open, P, S, sleep } from "./lib.mjs"; const b = await browser(), O = S + "/out/", bd = JSON.stringify;
+let p = await open(b, P, "/#/library/all", { "ametone.backdrop": bd({ look: "aurora" }) }); await p.locator("main [role=list] [data-row-main]").filter({ hasText: "Clair de Lune" }).first().tap(); await sleep(2500); await p.locator("[data-pane=island]").tap({ position: { x: 120, y: 25 } }); await sleep(2500); await p.screenshot({ path: O + "m-player.png" });
+p = await open(b, P, "/#/study", { "ametone.study.prefs": "{}" }); await p.getByRole("button", { name: "Choose Picture" }).tap(); await sleep(600); await p.getByRole("group", { name: "Picture" }).getByRole("button").nth(1).tap(); await sleep(400); await p.keyboard.press("Escape"); await sleep(400); await p.getByRole("button", { name: "Start Session" }).tap(); await sleep(4000); await p.screenshot({ path: O + "m-study.png" });
+await b.close();
