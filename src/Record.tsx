@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button, SegmentedControl, Slider } from "my-you-eye";
 import { AudioLines, Pause, Play } from "lucide-react";
 import { onOtherSound, soundStarts } from "./audio";
@@ -20,7 +20,7 @@ export function Record() {
     <div className="mx-auto w-full max-w-[31rem]">
       <div className={`record ${on ? "playing" : ""}`} aria-hidden>
         <div className="vinyl"><div className="disc"><span>AMETONE</span><i /><small>STEREO</small></div></div>
-        <div className="jacket" style={{ backgroundImage: `url(${file("hills.webp")})` }}><div className="spine" /><div className="print"><div><AudioLines className="size-[4cqw]" /><span>AMETONE</span></div><b>{now.title}</b><div><span>{which === "rain" ? "FIELD RECORDING" : "STUDIO SESSION"}</span></div></div></div>
+        <div className="jacket" style={{ "--art": `url(${file("hills.webp")})` } as CSSProperties}><div className="spine" /><div className="print"><div><AudioLines className="size-[4cqw]" /><span>AMETONE</span></div><b>{now.title}</b><div><span>{which === "rain" ? "FIELD RECORDING" : "STUDIO SESSION"}</span></div></div></div>
       </div>
       <div className="mt-6 rounded-ui-lg border border-border bg-bg/80 p-3">
         <SegmentedControl aria-label="Sound" options={OPTIONS} value={which} onValueChange={choose} size="lg" fullWidth className="tabs w-full" />

@@ -7,6 +7,7 @@ def put(src,dst,w,crop=None,q=84):
     if not os.path.exists(src): return print('not there:',src)
     i=Image.open(src).convert('RGB'); i=i.crop(crop) if crop else i; w=min(w,i.width); i.resize((w,round(i.height*w/i.width)),Image.LANCZOS).save(I+dst+'.webp',quality=q,method=6)
 for n in 'aurora forest coast harbour cover minimal'.split(): put(O+f'd-{n}.png','d-'+n,1600); put(O+f'm-{n}.png','m-'+n,560)
+for n in range(10): put(O+f'l-{n}.png',f'l-{n}',1600); put(O+f'ml-{n}.png',f'ml-{n}',560)
 for n in ('player','study','share'): put(O+f'm-{n}.png','m-'+n,600)
 for n in ('solid','frosted','tint','clear'): put(O+f's-{n}.png','s-'+n,1000,(1230,130,2530,1190))
 for n in ('zt-off','zt-adaptive','zs-adaptive','zs-both'): put(O+n+'.png',n,1500)

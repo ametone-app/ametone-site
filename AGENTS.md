@@ -6,7 +6,7 @@ The website of [Ametone](https://github.com/ametone-app/Ametone). `README.md` sa
 
 | Path | What |
 |---|---|
-| `src/Landing.tsx`, `Tour.tsx`, `Looks.tsx`, `Record.tsx`, `HearIt.tsx` | The front page |
+| `src/Landing.tsx`, `Tour.tsx`, `Looks.tsx`, `Less.tsx`, `Record.tsx`, `HearIt.tsx` | The front page |
 | `src/Doc.tsx`, `DocsFrame.tsx` | How a page of the docs is drawn, and what is around it |
 | `src/shows.tsx` | What `<!-- show: name -->` in the guide draws |
 | `src/styles/theme.css`, `fonts.css`, `fonts/` | Copied from the app; copy them again when the app's colours change |
@@ -56,6 +56,7 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
 |---|---|
 | What a screen, setting or button does or is called | Its page in the app's `docs/guide/`, in the same commit |
 | How a tab looks | That tab's two films (`scenes/computer.mjs`, `phone.mjs`) |
+| The parts of Minimal | As Little as You Like (`less.mjs`) and Change the Look (`stills.mjs`) |
 | Backgrounds, surfaces, colours, Adaptive Text | The pictures of Make It Yours and Change the Look (`stills.mjs`) |
 | Import, Search Details, the player | The films on Add Music, Covers and Details, Play Music (made from the tour's) |
 | Audio effects | Shape the Sound: the picture (`fx.mjs`) and the sounds |

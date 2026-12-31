@@ -7,12 +7,13 @@ body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-fami
 :where(h1, h2, h3) { font-family: Outfit, system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
 [id] { scroll-margin-top: 5.5rem; }
 
-/* The opening record. Its letters are sized by its own width. */
+/* The opening record. Its letters are sized by its own width. The cover is painted as one piece: Firefox draws the edge
+   of a second layer over it in steps. */
 .record { container-type: inline-size; position: relative; aspect-ratio: 1.53; perspective: 1100px; filter: drop-shadow(1px 17px 13px #02091177); }
 .jacket, .vinyl { position: absolute; aspect-ratio: 1; transition: transform .9s ease; }
-.jacket { top: 4%; left: 2%; width: 62%; z-index: 2; border-radius: 3px; background: center / cover no-repeat; transform: rotateY(-9deg) rotateZ(-2deg); transform-origin: left center; box-shadow: -3px 1px #b5baba, -5px 2px #536169, 2px 6px 13px #0007; }
-.spine { position: absolute; inset: 0; background: linear-gradient(90deg, #eef3ee55, transparent 1%, #0003 2%, #fff3 2.4%, transparent 3.4%), linear-gradient(135deg, #fff2, transparent 45%, #10253433); box-shadow: inset 0 0 0 1px #ffffff40; }
-.print { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7% 7% 6% 9%; color: #fff8ed; background: linear-gradient(#00132288, transparent 40%, #02111ddd); }
+.jacket { top: 4%; left: 2%; width: 62%; z-index: 2; border-radius: 3px; background: linear-gradient(#00132288, transparent 40%, #02111ddd), linear-gradient(90deg, #eef3ee55, transparent 1%, #0003 2%, #fff3 2.4%, transparent 3.4%), linear-gradient(135deg, #fff2, transparent 45%, #10253433), var(--art) center / cover no-repeat; transform: rotateY(-9deg) rotateZ(-2deg); transform-origin: left center; box-shadow: -3px 1px #b5baba, -5px 2px #536169, 2px 6px 13px #0007; }
+.spine { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff40; mask-image: linear-gradient(#0007, #000 40%, #0002); }
+.print { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7% 7% 6% 9%; color: #fff8ed; }
 .print > :nth-child(odd) { display: flex; align-items: center; justify-content: space-between; font-size: 1.9cqw; font-weight: 600; letter-spacing: .14em; }
 .print b { margin: auto 0 6%; font: italic 9cqw/1 Georgia, serif; letter-spacing: -.06em; text-shadow: 0 2px 10px #07142177; }
 .print > :last-child { border-top: 1px solid #fff9; padding-top: 4%; }
@@ -48,12 +49,12 @@ body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-fami
 
 .docs-links > * { margin-left: -1px; }
 
-/* One picture or film fades into the next. */
-.stack { overflow: hidden; }
-.stack > * { grid-area: 1 / 1; opacity: 0; transition: opacity .45s ease; }
-.stack > [data-on] { opacity: 1; }
+/* One picture or film fades in over the one before, which stays whole until it is covered: the ground never shows through. */
+.stack { overflow: hidden; isolation: isolate; }
+.stack > * { grid-area: 1 / 1; opacity: 0; transition: opacity 0s .45s; }
+.stack > [data-on] { z-index: 1; opacity: 1; transition: opacity .45s ease; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .disc { animation: none; } .jacket, .vinyl, .stack > * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .disc { animation: none; } .jacket, .vinyl, .stack > *, .stack > [data-on] { transition: none; } }
 
 /* Docs: inline code, tables, and the list of pages on a phone. */
 .docs-code { border-radius: .3rem; background: var(--color-secondary); padding: .1em .35em; font-size: .875em; color: var(--color-fg); overflow-wrap: anywhere; }

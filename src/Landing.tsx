@@ -6,6 +6,7 @@ import { HearIt } from "./HearIt";
 import { Record } from "./Record";
 import { Phone } from "./Phone";
 import { Tour } from "./Tour";
+import { Less } from "./Less";
 import { Looks } from "./Looks";
 
 const show = (id: string) => () => { history.replaceState(null, "", `#${id}`); document.getElementById(id)!.scrollIntoView(); };
@@ -64,6 +65,7 @@ export function Landing() {
       <img src={file("fx.webp")} alt="Audio effects in Ametone: ready-made looks on top, sliders for each band below" className="block w-full rounded-ui-lg border border-border-subtle" loading="lazy" />
     </section>
     <Looks />
+    <Less />
     <section className={`${WRAP} pt-28`}>
       <Title sub="With your own server, every device plays the same library.">Take It With You</Title>
       <div className="grid gap-12 sm:grid-cols-3 sm:gap-8">
