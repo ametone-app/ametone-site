@@ -6,7 +6,7 @@ const GitHub = () => <svg viewBox="0 0 16 16" className="size-5 fill-current" ar
 
 export function Header({ docs }: { docs: boolean }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg">
       <div className={`${WRAP} flex h-16 items-center gap-1 sm:gap-3`}>
         <a href={BASE} className="mr-auto flex h-11 items-center gap-2.5 rounded-ui text-lg font-semibold focus-ring" style={{ fontFamily: "Outfit, sans-serif" }}><img src={file("logo.svg")} alt="" className="size-8" />Ametone</a>
         <NavList orientation="horizontal" aria-label="Main">

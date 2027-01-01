@@ -35,6 +35,7 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
 - Text shares one left edge. An answer starts where its question starts, or in one second column, and is never larger or
   heavier than the question.
 - Every phone is `src/Phone.tsx`. Its pictures are taken with room for the status bar, so its corners cut nothing.
+- Nothing is blurred over content that scrolls (`backdrop-blur`): Firefox draws it anew in every frame. The header is solid.
 - The header has one kind of item. The GitHub sign stands in the footer. The logo has no ground (`logo.svg`); only the
   browser tab has the tile.
 - Docs, left: a pane to the window's edge, its text under the logo. A group is a bright heading with an icon, its pages
