@@ -13,7 +13,8 @@ const show = (id: string) => () => { history.replaceState(null, "", `#${id}`); d
 const Title = ({ children, sub }: { children: string; sub?: string }) => <div className="mb-8 max-w-2xl"><h2 className="text-4xl font-semibold md:text-5xl">{children}</h2>{sub && <p className="mt-3 text-lg text-muted">{sub}</p>}</div>;
 
 const ASK: [string, string][] = [
-  ["Does it come with music?", "No. Ametone plays the music files you already have. It is not a store or a streaming service."],
+  ["Is it a streaming service?", "No. Ametone is a music player for the files you own."],
+  ["Does it come with music?", "No. You add your own, or find openly licensed music on the Internet Archive."],
   ["Can it get music from the internet?", "From the Internet Archive, which has openly licensed and public domain music. Any other source is a separate plugin that you would have to add yourself. Please use only music you have the right to."],
   ["Do I need a server or an account?", "No. On Android and Linux it works with a folder on the device. Playing on several devices, accounts and share links need your own server."],
   ["Who can hear what I share?", "Whoever has the link, until you end it. The music comes from your own server, and you see and end your links in the library."],
