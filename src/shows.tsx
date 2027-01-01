@@ -53,8 +53,11 @@ function Minimal() {
   </div>;
 }
 
+/** Import's search with its two small controls, and what they do. */
+const SearchBox = ({ children }: Props) => <div className="mt-6"><picture><source media="(max-width: 639px)" srcSet={file("p-search.webp")} /><img src={file("search.webp")} alt="The search in Import, with the switch Music Only above it and a globe at its end" loading="lazy" className="block w-full rounded-ui-lg" /></picture>{children}</div>;
+
 /** What `<!-- show: name -->` in the guide draws. */
 export const SHOWS: Record<string, ComponentType<Props>> = {
-  "google-play": Store, "film-import": film("import", "p-import", "A song gets its details and effects in Import"), "film-details": film("details", "p-import", "Search Details fills in a song"), "film-library": film("library", "p-library", "A song plays in the library and in the full player"), "phone-library": beside("m-aurora-loop", "A library on a phone", true), "phone-share": beside("m-share", "A shared playlist as a guest sees it on a phone"), "phone-study": beside("m-study", "A Study session on a phone"),
-  surfaces: Surfaces, background: Background, readable: Readable, minimal: Minimal,
+  "google-play": Store, "film-import": film("import", "p-import", "A song gets its details and effects in Import"), "film-details": film("details", "p-import", "Search Details fills in a song"), "film-library": film("library", "p-library", "A song plays in the library and in the full player"), "phone-library": beside("m-aurora-loop", "A library on a phone", true), "phone-share": beside("m-share", "A shared playlist as a guest sees it on a phone"), "phone-study": beside("m-study-loop", "A Study session on a phone", true),
+  search: SearchBox, surfaces: Surfaces, background: Background, readable: Readable, minimal: Minimal,
 };

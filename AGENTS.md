@@ -27,7 +27,8 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
   text of such steps short, so they are never taller.
 - What moves in the app moves here: a short silent loop (`src/Loop.tsx`, `scenes/loops.mjs`), only while it is on screen.
   A still ground stays a picture.
-- What comes next is one part (`Next` in `src/Doc.tsx`), a row per page with what is there. No link stands alone.
+- A link stands in the sentence it belongs to. The way to the next page is at the end of every page and nowhere else. Only a
+  choice between pages is a list of links (`Next` in `src/Doc.tsx`).
 - A hint is one part with a light bulb, at most one or two on a page.
 - A page of Use Ametone shows the app near its top, not text alone.
 - Code never wraps: it scrolls sideways, and its comments stand on lines of their own.
@@ -59,6 +60,8 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
 | The parts of Minimal | As Little as You Like (`less.mjs`) and Change the Look (`stills.mjs`) |
 | Backgrounds, surfaces, colours, Adaptive Text | The pictures of Make It Yours and Change the Look (`stills.mjs`) |
 | Import, Search Details, the player | The films on Add Music, Covers and Details, Play Music (made from the tour's) |
+| The search in Import | The picture on Add Music (`search.mjs`) |
+| Study | Its loop (`loops.mjs`) and its two films |
 | Audio effects | Shape the Sound: the picture (`fx.mjs`) and the sounds |
 | Sharing | The picture With Friends (`ph2.mjs`), two questions on the front page |
 | What is sent to whom, permissions, accounts | The front page's questions, with Google Play's form |

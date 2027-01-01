@@ -2,6 +2,10 @@
 @source "../../node_modules/my-you-eye/dist";
 @source "../";
 html, body, #root { height: auto; min-height: 100%; } /* the app's theme makes them one window high, and the header would leave with it */
+/* Large windows: the page grows in steps (theme.css has the one at 2240px), only where it is high enough too. */
+@media (min-width: 2800px) and (min-height: 1450px) { html { font-size: 1.875rem; } }
+@media (min-width: 3400px) and (min-height: 1700px) { html { font-size: 2.25rem; } }
+@media (min-width: 4400px) and (min-height: 2200px) { html { font-size: 3rem; } }
 html { scroll-behavior: smooth; background: var(--color-bg); }
 body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-family: Inter, system-ui, sans-serif; }
 :where(h1, h2, h3) { font-family: Outfit, system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
@@ -11,8 +15,8 @@ body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-fami
    of a second layer over it in steps. */
 .record { container-type: inline-size; position: relative; aspect-ratio: 1.53; perspective: 1100px; filter: drop-shadow(1px 17px 13px #02091177); }
 .jacket, .vinyl { position: absolute; aspect-ratio: 1; transition: transform .9s ease; }
-.jacket { top: 4%; left: 2%; width: 62%; z-index: 2; border-radius: 3px; background: linear-gradient(#00132288, transparent 40%, #02111ddd), linear-gradient(90deg, #eef3ee55, transparent 1%, #0003 2%, #fff3 2.4%, transparent 3.4%), linear-gradient(135deg, #fff2, transparent 45%, #10253433), var(--art) center / cover no-repeat; transform: rotateY(-9deg) rotateZ(-2deg); transform-origin: left center; box-shadow: -3px 1px #b5baba, -5px 2px #536169, 2px 6px 13px #0007; }
-.spine { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff40; mask-image: linear-gradient(#0007, #000 40%, #0002); }
+.jacket { outline: 1px solid transparent; top: 4%; left: 2%; width: 62%; z-index: 2; border-radius: 3px; background: linear-gradient(#00132288, transparent 40%, #02111ddd), linear-gradient(90deg, #eef3ee55, transparent 1%, #0003 2%, #fff3 2.4%, transparent 3.4%), linear-gradient(135deg, #fff2, transparent 45%, #10253433), var(--art) center / cover no-repeat; transform: rotateY(-9deg) rotateZ(-2deg); transform-origin: left center; box-shadow: -3px 1px #b5baba, -5px 2px #536169, 2px 6px 13px #0007; }
+.spine { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 1.5px 1px #ffffff38; mask-image: linear-gradient(#0007, #000 40%, #0002); }
 .print { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7% 7% 6% 9%; color: #fff8ed; }
 .print > :nth-child(odd) { display: flex; align-items: center; justify-content: space-between; font-size: 1.9cqw; font-weight: 600; letter-spacing: .14em; }
 .print b { margin: auto 0 6%; font: italic 9cqw/1 Georgia, serif; letter-spacing: -.06em; text-shadow: 0 2px 10px #07142177; }
@@ -47,6 +51,7 @@ body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-fami
 /* The docs: the left pane's ground reaches the window's edge, its text stands under the logo. */
 @media (min-width: 1024px) { .docs-pane { padding-left: max(2rem, calc((100vw - 76rem) / 2 + 2rem)); } }
 
+.docs-rule + h2 { margin-top: 2.5rem; }
 .docs-links > * { margin-left: -1px; }
 
 /* One picture or film fades in over the one before, which stays whole until it is covered: the ground never shows through. */

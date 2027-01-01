@@ -4,7 +4,7 @@ import { AudioLines, Pause, Play } from "lucide-react";
 import { onOtherSound, soundStarts } from "./audio";
 import { file } from "./base";
 
-const SOUNDS = { lofi: { title: "Night Owl", by: "Broke For Free", src: file("night-owl.mp3") }, track: { title: "Stillwater", by: "Original instrumental", src: file("Stillwater.mp3") }, rain: { title: "Rain", by: "Ambience", src: file("rain.mp3") } };
+const SOUNDS = { lofi: { title: "Night Owl", by: "Broke For Free", src: file("night-owl.mp3") }, track: { title: "Stillwater", by: "Original instrumental", src: file("Stillwater.mp3") }, rain: { title: "Rain", by: "Ambience", src: file("window.mp3") } };
 type Sound = keyof typeof SOUNDS;
 const OPTIONS = [{ value: "track" as Sound, label: "Track" }, { value: "lofi" as Sound, label: "Lo-Fi" }, { value: "rain" as Sound, label: "Ambience" }];
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;

@@ -41,20 +41,21 @@ function Table({ head, rows }: Pick<Extract<Block, { k: "table" }>, "head" | "ro
     <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, n) => <td key={n} data-of={plain(head[n])}><Text of={c} /></td>)}</tr>)}</tbody></table></div>;
 }
 
-/** What comes next: every row is one link, with what the reader finds there. */
+/** Pages to choose from: every row is one link, with what the reader finds there. */
 function Next({ of }: Pick<Extract<Block, { k: "next" }>, "of">) {
-  return <ul aria-label="What comes next" className="m-0 mt-8 list-none divide-y divide-border-subtle overflow-hidden rounded-ui-lg border border-border bg-surface/60 p-0">{of.map(({ t, to, say }) => (
+  return <ul aria-label="Pages" className="m-0 mt-8 list-none divide-y divide-border-subtle overflow-hidden rounded-ui-lg border border-border bg-surface/60 p-0">{of.map(({ t, to, say }) => (
     <li key={to}><a href={to} className="group flex min-h-11 items-center gap-4 px-5 py-3.5 transition-colors hover:bg-secondary focus-ring"><span className="min-w-0 flex-1"><span className="block font-semibold text-fg">{t}</span><span className="block text-sm text-muted"><Text of={say} /></span></span><ArrowRight aria-hidden className="size-5 shrink-0 text-muted group-hover:text-primary" /></a></li>))}</ul>;
 }
 
 function One({ b, bare }: { b: Block; bare?: boolean }): ReactNode {
   switch (b.k) {
     case "p": return <p className={bare ? "" : "mt-4 max-w-[42rem] text-fg/90"}><Text of={b.t} /></p>;
-    case "h": return b.level === 2 ? <h2 id={b.id} className="mt-16 mb-3 text-3xl font-semibold">{b.t}</h2> : <h3 id={b.id} className="mt-10 mb-2 text-xl font-semibold">{b.t}</h3>;
+    case "h": return b.level === 2 ? <h2 id={b.id} className="mt-16 mb-3 text-3xl font-semibold">{b.was && <span id={b.was} />}{b.t}</h2> : <h3 id={b.id} className="mt-10 mb-2 text-xl font-semibold">{b.t}</h3>;
+    case "rule": return <hr className="docs-rule mt-14 mb-0 border-0 border-t border-border-subtle" />;
     case "steps": return <StepList of={b.of} />;
     case "terms": return b.ask ? <div className="mt-6"><Answers of={b.of.map(({ t, body }) => [plain(t), <Blocks key="a" of={body} bare />])} /></div> : <Terms of={b.of} />;
     case "next": return <Next of={b.of} />;
-    case "hint": return <aside className="mt-7 flex gap-4 rounded-ui-lg border border-border bg-surface px-5 py-4 text-muted"><Lightbulb aria-hidden className="mt-1 size-5 shrink-0 text-primary" /><div className="min-w-0"><Blocks of={b.of} bare /></div></aside>;
+    case "hint": return <aside className="mt-7 flex items-center gap-4 rounded-ui-lg border border-border bg-surface px-5 py-4 text-muted"><Lightbulb aria-hidden className="size-5 shrink-0 text-primary" /><div className="min-w-0"><Blocks of={b.of} bare /></div></aside>;
     case "list": return <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 marker:text-primary">{b.of.map((i, n) => <li key={n}><Blocks of={i} bare /></li>)}</ul>;
     case "code": return <div className={`${bare ? "" : "mt-5"} ${b.lang}`}><CodeBlock highlight wrap={false} language={b.lang || "txt"} header={b.file} code={b.t} highlightLines={b.marks} /></div>;
     case "table": return <Table head={b.head} rows={b.rows} />;

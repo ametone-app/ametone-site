@@ -1,5 +1,5 @@
-import { Badge, Button, Link } from "my-you-eye";
-import { ArrowDown, ArrowRight, Blend, CloudRain, Download, History, Keyboard, Laptop, ListMusic, MoonStar, Play, Server, Smartphone, Trash2, Users } from "lucide-react";
+import { Badge, Button } from "my-you-eye";
+import { ArrowRight, Blend, CloudRain, Download, History, Keyboard, Laptop, ListMusic, MoonStar, Play, Server, Smartphone, Trash2, Users } from "lucide-react";
 import { WRAP, doc, file } from "./base";
 import { Answers } from "./Shell";
 import { HearIt } from "./HearIt";
@@ -28,11 +28,11 @@ const MORE: [React.ReactNode, string, string][] = [
   [<Users />, "Accounts", "One server, and everyone has their own playlists."], [<Keyboard />, "Keys and Remotes", "Works with a keyboard alone, and on a TV."],
   [<History />, "History", "Take back a change to a song's details, or the whole edit."], [<Trash2 />, "Trash", "Deleted songs wait 30 days."],
 ];
-const DEVICES: [string, string, string][] = [["player", "Without Internet", "Download albums and playlists. They play with no connection."], ["library", "On Every Device", "Pause on one, go on with another, or play on several at once."], ["share", "With Friends", "Your server gives a playlist its own link. It opens in any browser and ends when you say."]];
+const DEVICES: [string, string, string, string][] = [["player", "Without Internet", "Download albums and playlists. They play with no connection.", "offline"], ["aurora", "On Every Device", "Pause on one, go on with another, or play on several at once.", "several-devices"], ["share", "With Friends", "Send a playlist as a link. It opens in any browser.", "sharing"]];
 const WAYS: [React.ReactNode, string, string, string, string][] = [
-  [<Smartphone />, "On My Phone", "Android. Pick a folder and press play.", "Coming to Google Play", "on-my-phone"],
-  [<Laptop />, "On My Computer", "Linux. One file to download and open.", "AppImage, Flatpak or Nix", "on-my-computer"],
-  [<Server />, "On My Server", "Docker. One library for all your devices.", "Opens in any browser", "on-my-server"],
+  [<Smartphone />, "On Your Phone", "Android. Pick a folder and press play.", "Coming to Google Play", "on-your-phone"],
+  [<Laptop />, "On Your Computer", "Linux. One file to download and open.", "AppImage, Flatpak or Nix", "on-your-computer"],
+  [<Server />, "On Your Server", "Docker. One library for all your devices.", "Opens in any browser", "on-your-server"],
 ];
 
 export function Landing() {
@@ -48,19 +48,7 @@ export function Landing() {
       </div>
     </section>
     <Tour />
-    <section className={`${WRAP} pt-28`}>
-      <Title sub="Search looks a song up in open music databases. You choose what to take.">From a File to a Song</Title>
-      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,2fr)]">
-        <p className="rounded-ui-lg border border-dashed border-border-strong px-5 py-8 text-center font-mono text-muted">track03_final(2).mp3</p>
-        <ArrowRight className="mx-auto size-6 text-primary max-lg:hidden" aria-hidden /><ArrowDown className="mx-auto size-6 text-primary lg:hidden" aria-hidden />
-        <div className="flex flex-col gap-5 rounded-ui-lg border border-border bg-surface p-5 sm:flex-row sm:items-center">
-          <img src={file("moon.webp")} alt="The cover it found: a painting of two men looking at the moon" className="block size-32 shrink-0 rounded-ui object-cover sm:size-40" loading="lazy" />
-          <div className="min-w-0"><h3 className="text-2xl font-semibold">I. Adagio sostenuto</h3><p className="text-muted">Moonlight Sonata, Op. 27 No. 2</p>
-            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1 text-sm">{[["Artist", "Ludwig van Beethoven"], ["Year", "1801"], ["Genre", "Classical, Sonata"], ["Key", "C-sharp minor"], ["Instrument", "Piano"]].map(([k, v]) => <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd className="m-0">{v}</dd></div>)}</dl></div>
-        </div>
-      </div>
-    </section>
-    <section className={`${WRAP} grid items-center gap-10 pt-28 lg:grid-cols-[1fr_1.1fr]`}>
+    <section className={`${WRAP} grid items-start gap-10 pt-28 lg:grid-cols-[1fr_1.1fr]`}>
       <div className="min-w-0"><Title sub="Pick a look and listen. Every change can be undone.">Shape the Sound</Title><HearIt /></div>
       <img src={file("fx.webp")} alt="Audio effects in Ametone: ready-made looks on top, sliders for each band below" className="block w-full rounded-ui-lg border border-border-subtle" loading="lazy" />
     </section>
@@ -69,16 +57,16 @@ export function Landing() {
     <section className={`${WRAP} pt-28`}>
       <Title sub="With your own server, every device plays the same library.">Take It With You</Title>
       <div className="grid gap-12 sm:grid-cols-3 sm:gap-8">
-        {DEVICES.map(([src, t, d]) => (
+        {DEVICES.map(([src, t, d, to]) => (
           <figure key={src} className="mx-auto my-0 w-full max-w-[16.5rem] text-center text-balance">
-            <Phone><img src={file(`m-${src === "library" ? "aurora" : src}.webp`)} alt={`Ametone on a phone: ${t}`} className="object-cover object-top" loading="lazy" /></Phone>
-            <figcaption className="mt-6"><h3 className="text-xl font-semibold">{t}</h3><p className="mt-1.5 text-muted">{d}</p>{src === "share" && <Link href={doc("sharing")} size="target" className="mt-1 min-h-11">How Sharing Works</Link>}</figcaption>
+            <Phone><img src={file(`m-${src}.webp`)} alt={`Ametone on a phone: ${t}`} className="object-cover object-top" loading="lazy" /></Phone>
+            <figcaption className="mt-4"><h3 className="text-xl font-semibold"><a href={doc(to)} className="group inline-flex min-h-11 items-center gap-2 rounded-ui hover:text-primary focus-ring">{t}<ArrowRight aria-hidden className="size-5 text-primary transition-transform group-hover:translate-x-0.5" /></a></h3><p className="text-muted">{d}</p></figcaption>
           </figure>))}
       </div>
     </section>
-    <section className={`${WRAP} pt-28`}>
+    <section className={`${WRAP} grid gap-x-16 pt-28 lg:grid-cols-[1fr_2fr]`}>
       <Title>There Is More</Title>
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-8 p-0 sm:gap-x-8 lg:grid-cols-4">{MORE.map(([icon, t, d]) => <li key={t} className="[&_svg]:size-5 [&_svg]:text-primary">{icon}<h3 className="mt-3 font-semibold">{t}</h3><p className="mt-1 text-muted">{d}</p></li>)}</ul>
+      <ul className="m-0 grid list-none gap-x-12 p-0 sm:grid-cols-2">{MORE.map(([icon, t, d]) => <li key={t} className="flex gap-4 border-t border-border-subtle py-5 first:border-t-0 first:pt-1 sm:nth-2:border-t-0 sm:nth-2:pt-1 [&>svg]:mt-0.5 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary">{icon}<div><h3 className="font-semibold">{t}</h3><p className="mt-1 text-muted">{d}</p></div></li>)}</ul>
     </section>
     <section id="get" className={`${WRAP} pt-28`}>
       <Title sub="You can change this later. Your files stay where they are.">Where Is Your Music?</Title>

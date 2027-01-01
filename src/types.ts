@@ -2,7 +2,8 @@
 export type Inline = string | { b: Inline[] } | { i: Inline[] } | { c: string } | { a: Inline[]; to: string };
 export type Block =
   | { k: "p"; t: Inline[] }
-  | { k: "h"; level: 2 | 3; id: string; t: string }
+  | { k: "h"; level: 2 | 3; id: string; t: string; was?: string }
+  | { k: "rule" }
   | { k: "steps"; of: { t?: string; body: Block[] }[] }
   | { k: "terms"; ask: boolean; of: { t: Inline[]; body: Block[] }[] }
   | { k: "list"; of: Block[][] }

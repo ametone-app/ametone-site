@@ -5,6 +5,8 @@ import path from "node:path";
 import { Lexer } from "marked";
 
 const DIR = ".app/docs/guide";
+/** Sections with a new name: links to the old one still arrive. */
+const WAS = { "on-your-phone": "on-my-phone", "on-your-computer": "on-my-computer", "on-your-server": "on-my-server" };
 export const slug = (t) => t.replace(/[*`]/g, "").toLowerCase().trim().replace(/[^\p{L}\p{N}_\- ]/gu, "").replace(/ /g, "-");
 const plain = (l) => l.map((x) => (typeof x === "string" ? x : x.c ?? plain(x.b ?? x.i ?? x.a))).join("");
 const text = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s*\n\s*/g, " ");
@@ -58,7 +60,8 @@ function blocks(tokens, base) {
     if (t.type === "space") continue;
     let b;
     if (t.type === "paragraph" || t.type === "text") b = { k: "p", t: inline(t.tokens, base) };
-    else if (t.type === "heading") b = { k: "h", level: t.depth, id: slug(t.text), t: plain(inline(t.tokens, base)) };
+    else if (t.type === "heading") b = { k: "h", level: t.depth, id: slug(t.text), t: plain(inline(t.tokens, base)), ...(WAS[slug(t.text)] && { was: WAS[slug(t.text)] }) };
+    else if (t.type === "hr") b = { k: "rule" };
     else if (t.type === "blockquote") b = { k: "hint", of: blocks(t.tokens, base) };
     else if (t.type === "list") b = list(t, base);
     else if (t.type === "table") b = { k: "table", head: t.header.map((c) => inline(c.tokens, base)), rows: t.rows.map((r) => r.map((c) => inline(c.tokens, base))) };
