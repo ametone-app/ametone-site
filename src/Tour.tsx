@@ -14,7 +14,7 @@ const TABS = [
 ];
 
 /** The whole video, on YouTube: beside Play, on a phone under the film. */
-const Demo = ({ className }: { className: string }) => <a href="https://www.youtube.com/watch?v=G78wf1KSApQ" className={`${buttonVariants({ variant: "ghost", size: "md" })} min-h-11 ${className}`}>Watch Demo <ExternalLink aria-hidden /></a>;
+const Demo = ({ className }: { className: string }) => <a href="https://www.youtube.com/watch?v=aCnP52TllQM" className={`${buttonVariants({ variant: "ghost", size: "md" })} min-h-11 ${className}`}>Watch Demo <ExternalLink aria-hidden /></a>;
 
 /** One film. It loads when first chosen, starts over each time, and plays only while it is on screen. */
 function Film({ name, label, on, near, run }: { name: string; label: string; on: boolean; near: boolean; run: boolean }) {

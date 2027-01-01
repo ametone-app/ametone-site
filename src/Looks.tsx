@@ -5,8 +5,8 @@ import { Phone } from "./Phone";
 import { WRAP, doc, file, go } from "./base";
 
 const LOOKS: { id: string; name: string; uses: string[] }[] = [
-  { id: "forest", name: "Misty Forest", uses: ["Your Picture", "Clear", "Adaptive Text"] },
   { id: "aurora", name: "Night Sky", uses: ["Aurora", "Frosted", "Blue"] },
+  { id: "forest", name: "Misty Forest", uses: ["Your Picture", "Clear", "Adaptive Text"] },
   { id: "harbour", name: "Harbour Lights", uses: ["Your Picture", "Tinted", "Custom Colour"] },
   { id: "coast", name: "Oil Painting", uses: ["Your Picture", "Clear", "Soften Behind Text"] },
   { id: "cover", name: "Album Colours", uses: ["Bars", "Solid", "Colour From the Cover"] },
@@ -15,7 +15,7 @@ const LOOKS: { id: string; name: string; uses: string[] }[] = [
 
 /** Six set-ups of the same app: press one and the computer and the phone change together. */
 export function Looks() {
-  const [id, setId] = useState("forest"), now = LOOKS.find((l) => l.id === id)!;
+  const [id, setId] = useState("aurora"), now = LOOKS.find((l) => l.id === id)!;
   const layer = (k: string, alt: string) => LOOKS.map((l) => <img key={l.id} data-on={l.id === id ? "" : undefined} src={file(`${k}-${l.id}.webp`)} alt={l.id === id ? `${alt}: ${l.name}` : ""} aria-hidden={l.id !== id} loading="lazy" className="block size-full object-cover" />);
   return (
     <section className={`${WRAP} pt-28`}>

@@ -11,7 +11,7 @@ export function Header({ docs }: { docs: boolean }) {
         <a href={BASE} className="mr-auto flex h-11 items-center gap-2.5 rounded-ui text-lg font-semibold focus-ring" style={{ fontFamily: "Outfit, sans-serif" }}><img src={file("logo.svg")} alt="" className="size-8" />Ametone</a>
         <NavList orientation="horizontal" aria-label="Main">
           <NavListItem href={doc("install")} current={docs} className="min-h-11">Docs</NavListItem>
-          <NavListItem href={`${BASE}#get`} className="min-h-11">Download</NavListItem>
+          <NavListItem href={doc("install")} className="min-h-11">Download</NavListItem>
           <NavListItem href={REPO} className="min-h-11 max-sm:hidden">GitHub</NavListItem>
         </NavList>
       </div>
