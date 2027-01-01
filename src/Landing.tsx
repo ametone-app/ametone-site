@@ -72,8 +72,8 @@ export function Landing() {
     <section id="get" className={`${WRAP} pt-28`}>
       <Title sub="You can change this later. Your files stay where they are.">Where Is Your Music?</Title>
       <div className="grid gap-4 md:grid-cols-3">{WAYS.map(([icon, t, d, note, at]) => (
-        <a key={at} href={doc("install", at)} className="group flex flex-col items-start rounded-ui-lg border border-border bg-surface p-6 transition-colors hover:border-primary focus-ring [&>svg]:size-6 [&>svg]:text-primary">
-          {icon}<h3 className="mt-4 text-xl font-semibold">{t}</h3><p className="mt-1 mb-5 text-muted">{d}</p>
+        <a key={at} href={doc("install", at)} className="group flex flex-col items-start rounded-ui-lg border border-border bg-surface p-6 transition-colors hover:border-primary focus-ring">
+          <h3 className="flex items-center gap-3 text-xl font-semibold [&>svg]:size-6 [&>svg]:shrink-0 [&>svg]:text-primary">{icon}{t}</h3><p className="mt-2 mb-5 text-muted">{d}</p>
           <span className="mt-auto flex w-full items-center justify-between gap-3"><Badge size="md">{note}</Badge><ArrowRight className="size-5 text-muted transition-colors group-hover:text-primary" aria-hidden /></span>
         </a>))}</div>
     </section>

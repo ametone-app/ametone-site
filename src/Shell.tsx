@@ -8,11 +8,11 @@ export function Header({ docs }: { docs: boolean }) {
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg">
       <div className={`${WRAP} flex h-16 items-center gap-1 sm:gap-3`}>
-        <a href={BASE} className="mr-auto flex h-11 items-center gap-2.5 rounded-ui text-lg font-semibold focus-ring" style={{ fontFamily: "Outfit, sans-serif" }}><img src={file("logo.svg")} alt="" className="size-8" />Ametone</a>
+        <a href={BASE} className="mr-auto flex h-11 items-center gap-2.5 rounded-ui text-lg font-semibold focus-ring" style={{ fontFamily: "Outfit, sans-serif" }}><img src={file("logo.svg")} alt="" className="size-8" /><span className="max-[22.4rem]:sr-only">Ametone</span></a>
         <NavList orientation="horizontal" aria-label="Main">
-          <NavListItem href={doc("install")} current={docs} className="min-h-11">Docs</NavListItem>
-          <NavListItem href={doc("install")} className="min-h-11">Download</NavListItem>
-          <NavListItem href={REPO} className="min-h-11 max-sm:hidden">GitHub</NavListItem>
+          <NavListItem href={doc("install")} current={docs} className="min-h-11 max-sm:px-2.5">Docs</NavListItem>
+          <NavListItem href={doc("install")} className="min-h-11 max-sm:px-2.5">Download</NavListItem>
+          <NavListItem href={REPO} aria-label="GitHub" className="min-h-11 max-sm:-mr-2.5 max-sm:px-2.5"><span className="max-sm:hidden">GitHub</span><span className="sm:hidden"><GitHub /></span></NavListItem>
         </NavList>
       </div>
     </header>
@@ -21,10 +21,10 @@ export function Header({ docs }: { docs: boolean }) {
 
 export function Footer() {
   return (
-    <footer className="mt-28"><Separator /><div className={`${WRAP} flex flex-wrap items-center gap-x-6 gap-y-1 py-8 text-sm text-muted`}>
-      <span className="mr-auto">Open source under Apache 2.0</span>
+    <footer className="mt-28"><Separator /><div className={`${WRAP} grid grid-cols-2 items-center gap-x-6 py-8 text-sm text-muted sm:flex`}>
+      <span className="whitespace-nowrap max-sm:order-last max-sm:mt-4 sm:mr-auto">Open source under Apache 2.0</span>
       {[["Docs", doc("install")], ["Privacy", doc("privacy")], ["Credits", `${BASE}credits/`], ["Releases", `${REPO}/releases`]].map(([t, h]) => <Link key={t} href={h} variant="muted" underline={false} size="target" className="min-h-11">{t}</Link>)}
-      <a href={REPO} aria-label="Ametone on GitHub" className="-mr-3 grid size-11 place-items-center rounded-ui text-muted transition-colors hover:text-fg focus-ring"><GitHub /></a>
+      <a href={REPO} aria-label="Ametone on GitHub" className="-mr-3 grid size-11 max-sm:order-last max-sm:mt-4 max-sm:justify-self-end place-items-center rounded-ui text-muted transition-colors hover:text-fg focus-ring"><GitHub /></a>
     </div></footer>
   );
 }

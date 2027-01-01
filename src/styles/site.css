@@ -30,7 +30,7 @@ body { margin: 0; color: var(--color-fg); background: var(--color-bg); font-fami
 @keyframes turn { to { transform: rotate(1turn); } }
 
 /* Tabs a finger can hit: the library's largest is 36 px high. */
-@media (pointer: coarse), (max-width: 639px) { .tabs label, .tabs button { min-height: 2.75rem; } }
+@media (pointer: coarse), (max-width: 639px) { .tabs { height: auto !important; } .tabs label, .tabs button { min-height: 2.75rem; } }
 
 /* The phone: sizes are parts of its own width. */
 .phone { container-type: inline-size; }

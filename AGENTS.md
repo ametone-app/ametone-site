@@ -36,7 +36,8 @@ list in its `README.md` is the left pane: a new page needs a line there and noth
   heavier than the question.
 - Every phone is `src/Phone.tsx`. Its pictures are taken with room for the status bar, so its corners cut nothing.
 - Nothing is blurred over content that scrolls (`backdrop-blur`): Firefox draws it anew in every frame. The header is solid.
-- The header has one kind of item. The GitHub sign stands in the footer. The logo has no ground (`logo.svg`); only the
+- The header has one kind of item. GitHub is a word there on a computer and the sign on a phone;
+  the footer has the sign too. The logo has no ground (`logo.svg`); only the
   browser tab has the tile.
 - Docs, left: a pane to the window's edge, its text under the logo. A group is a bright heading with an icon, its pages
   stand smaller and quieter under it, along one line. On This Page is built the same.
