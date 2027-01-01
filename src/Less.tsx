@@ -6,7 +6,7 @@ import { Phone } from "./Phone";
 import { WRAP, file } from "./base";
 
 /** The order of the pictures `l-0` to `l-9` (scenes/less.mjs): each is without one part more. */
-const PARTS = ["Numbers", "Genres", "Heart", "Download Signs", "List Buttons", "Pictures", "Glass", "Colour", "Background"], ALL = PARTS.length;
+const PARTS = ["Numbers", "Genres", "Heart", "Download Signs", "List Buttons", "Pictures", "Surfaces", "Colour", "Background"], ALL = PARTS.length;
 
 /** Minimal: the parts go off one after the other, and the app beside them gets emptier. A press takes over. */
 export function Less() {
