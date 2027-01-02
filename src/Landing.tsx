@@ -1,5 +1,5 @@
 import { Badge, Button } from "my-you-eye";
-import { ArrowRight, Blend, CloudRain, Download, History, Keyboard, Laptop, ListMusic, MoonStar, Play, Server, Smartphone, Trash2, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Blend, CloudRain, Download, History, Keyboard, Laptop, ListMusic, MoonStar, Server, Smartphone, Trash2, Users } from "lucide-react";
 import { WRAP, doc, file, go } from "./base";
 import { Answers } from "./Shell";
 import { HearIt } from "./HearIt";
@@ -43,7 +43,7 @@ export function Landing() {
         <div>
           <h1 id="top" className="text-[clamp(2.9rem,7vw,5.75rem)] leading-[1.02] font-semibold">Your music.<br /><span className="text-primary">Your rules.</span></h1>
           <p className="mt-5 max-w-[30rem] text-lg text-fg/90 sm:text-xl">Ametone is an open source player for the music you own: on your phone, your computer or your own server.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><Button variant="primary" size="lg" className="min-h-11" icon={<Download />} onClick={go(doc("install"))}>Download</Button><Button variant="secondary" size="lg" className="min-h-11" icon={<Play />} onClick={show("tour")}>See It in Use</Button></div>
+          <div className="mt-8 flex flex-wrap gap-3"><Button variant="primary" size="lg" className="min-h-11" icon={<Download />} onClick={go(doc("install"))}>Download</Button><Button variant="secondary" size="lg" className="min-h-11" icon={<ArrowDown />} onClick={show("tour")}>See It in Use</Button></div>
         </div>
         <Record />
       </div>

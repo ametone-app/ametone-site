@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, SegmentedControl, buttonVariants } from "my-you-eye";
-import { ExternalLink, Pause, Play } from "lucide-react";
+import { SegmentedControl, buttonVariants } from "my-you-eye";
+import { ExternalLink } from "lucide-react";
+import { PlayRow } from "./PlayRow";
 import { calm } from "./audio";
 import { Phone } from "./Phone";
 import { WRAP, behind, file } from "./base";
@@ -33,13 +34,10 @@ export function Tour() {
   const choose = (v: string) => { setTab(v); if (!calm()) setPlay(true); };
   return (
     <section id="tour" className={`${WRAP} pt-20`}>
-      <div className="mb-6 flex items-center justify-between gap-6">
-        <h2 className="text-4xl font-semibold md:text-5xl">See It in Use</h2>
-        <div className="flex shrink-0 items-center gap-1"><Demo className="max-sm:hidden" /><Button variant="ghost" size="md" className="min-h-11 shrink-0" icon={play ? <Pause /> : <Play />} reserveLabels={["Pause", "Play"]} onClick={() => setPlay(!play)}>{play ? "Pause" : "Play"}</Button></div>
-      </div>
-      <div className="xl:hidden"><SegmentedControl aria-label="Part of the app" options={TABS} value={tab} onValueChange={choose} size="lg" scrollable className="tabs max-w-full" /><p className="my-4 min-h-12 text-muted sm:min-h-6" aria-live="polite">{now.line}</p></div>
+      <h2 className="mb-6 text-4xl font-semibold md:text-5xl">See It in Use</h2>
+      <div className="xl:hidden"><SegmentedControl aria-label="Part of the app" options={TABS} value={tab} onValueChange={choose} size="lg" scrollable className="tabs max-w-full" /><div className="h-4" /></div>
       <div className="grid gap-x-8 xl:grid-cols-[minmax(0,1fr)_17rem]">
-        <div ref={box}>{small ? <Phone stack className="mx-auto w-[min(17rem,100%)]">{films}</Phone> : <div className="stack grid aspect-[16/10] rounded-ui-lg border border-border bg-bg">{films}</div>}</div>
+        <div ref={box}>{small ? <Phone stack className="mx-auto w-[min(17rem,100%)]">{films}</Phone> : <div className="stack grid aspect-[16/10] rounded-ui-lg border border-border bg-bg">{films}</div>}<PlayRow on={play} name={now.label} line={now.line} besideList onClick={() => setPlay(!play)}><Demo className="max-sm:hidden" /></PlayRow></div>
         <div role="group" aria-label="Part of the app" className="flex flex-col justify-between max-xl:hidden">
           {TABS.map((t) => (
             <button key={t.value} type="button" aria-pressed={t.value === tab} onClick={() => choose(t.value)} className="group cursor-pointer rounded-ui-lg border border-transparent px-4 py-3 text-left transition-colors hover:bg-secondary aria-pressed:border-border aria-pressed:bg-surface focus-ring">

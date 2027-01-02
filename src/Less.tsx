@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "my-you-eye";
-import { Eye, EyeOff, Pause, Play } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+import { PlayRow } from "./PlayRow";
 import { calm } from "./audio";
 import { Phone } from "./Phone";
 import { WRAP, file } from "./base";
@@ -27,6 +27,7 @@ export function Less() {
         <div ref={box} className="relative sm:pr-10 sm:pb-10">
           <div className="stack hidden aspect-[16/10] rounded-ui-lg border border-border sm:grid">{layer("l", "Ametone on a computer with fewer parts")}</div>
           <Phone stack className="mx-auto w-60 sm:absolute sm:right-0 sm:bottom-0 sm:w-[19%]">{layer("ml", "Ametone on a phone with fewer parts")}</Phone>
+          <PlayRow on={run} name="One Part After Another" line={n === 0 ? "Everything shown" : `${n} of ${ALL} left out`} onClick={again} />
         </div>
         <div>
           <div role="group" aria-label="Parts of the app" className="grid grid-cols-2 gap-2 lg:grid-cols-1">
@@ -35,7 +36,6 @@ export function Less() {
                 {i >= n ? <Eye aria-hidden /> : <EyeOff aria-hidden />}{p}
               </button>))}
           </div>
-          <Button variant="ghost" size="md" className="mt-3 min-h-11 px-3.5" icon={run ? <Pause /> : <Play />} onClick={again}>{run ? "Pause" : n === ALL ? "Play Again" : "Play"}</Button>
         </div>
       </div>
     </section>
